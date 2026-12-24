@@ -33,7 +33,7 @@
   .status-box.show { display: block; }
   .status-waiting { background: #fff8ec; color: #7a5a12; border: 1px solid #f0d9a8; }
   .status-done { background: #e7f6ec; color: #1a7a3c; border: 1px solid #b9e3c6; }
-  .status-failed { background: #fdeceb; color: #a3312a; border: 1px solid #f3c6c2; }
+  .status-failed { background:#fff7e6; border:1px solid #f0d49a; color:#7a5200; }
   .promo { display: flex; gap: 12px; align-items: center; text-align: left; margin-top: 20px; padding: 12px; background: #fdf6ea; border: 1px solid #eadbc3; border-radius: 10px; color: inherit; text-decoration: none; }
   .promo img { width: 56px; height: auto; border-radius: 3px; box-shadow: 0 2px 6px rgba(0,0,0,.15); flex: none; }
   .promo b { display: block; font-size: 14px; color: #6e1d10; margin-bottom: 3px; }
@@ -46,8 +46,8 @@
     <h1>Payment successful ✓</h1>
 
     <div id="statusWaiting" class="status-box status-waiting">⏳ Activating in this browser…</div>
-    <div id="statusDone" class="status-box status-done">✓ Activated in this browser — you're ready to go, no key needed.</div>
-    <div id="statusFailed" class="status-box status-failed">Couldn't auto-activate here (extension not detected in this browser, or it's already been activated once). Copy your key below and paste it into the extension instead.</div>
+    <div id="statusDone" class="status-box status-done">✓ Your pass is switched on in this browser. You're ready to go, no key needed.</div>
+    <div id="statusFailed" class="status-box status-failed">Your pass is paid and ready. We couldn't switch it on in this browser, usually because the extension is on another device. Copy the key below and add it in the extension there.</div>
 
     <div id="manualBlock">
       <p>Your license key (also emailed to you):</p>
@@ -61,7 +61,7 @@
       <img src="https://www.ttddarshanautofill.com/images/calendar-00-cover.jpg" alt="" width="56" height="79">
       <div>
         <b>New: 2027 Panchanga Wall Calendar and Diary</b>
-        <span>Sri Venkateswara Swamy on the cover, daily tithi and nakshatram, free delivery across India.</span>
+        <span>Sri Venkateswara Swamy on the cover, daily tithi and nakshatram, delivered across India.</span>
         <em>See the calendar &rarr;</em>
       </div>
     </a>
@@ -75,7 +75,7 @@
     document.getElementById("keyBox").textContent = key;
     if (expires) {
       document.getElementById("expiryText").textContent =
-        "Valid until " + new Date(expires).toLocaleString();
+        "Valid until " + new Date(expires).toLocaleString("en-IN", { day: "numeric", month: "short", year: "numeric", hour: "numeric", minute: "2-digit" });
     }
     document.getElementById("copyBtn").addEventListener("click", () => {
       navigator.clipboard.writeText(key).then(() => {
