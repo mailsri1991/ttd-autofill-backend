@@ -42,13 +42,7 @@
     <p id="planDesc">Loading plan…</p>
     <label for="email">Email (your license key goes here)</label>
     <input type="email" id="email" placeholder="you@example.com">
-    <label class="auto-row">
-      <input type="checkbox" id="autoActivate" checked>
-      <span>
-        Activate automatically in this browser
-        <span class="auto-sub">Needs the TTD Darshan Quickfill extension installed here. Otherwise, copy your key and paste it into the extension yourself after payment.</span>
-      </span>
-    </label>
+    <p class="auto-sub" style="text-align:left;margin:10px 0 0">Your pass switches on automatically in this browser after payment. Your key is also emailed to you as a backup.</p>
     <label class="auto-row">
       <input type="checkbox" id="remindMe">
       <span>
@@ -123,7 +117,7 @@
                   }).catch(() => {});
                 } catch (e) {}
               }
-              const auto = document.getElementById("autoActivate").checked ? "&auto=1" : "";
+              const auto = "&auto=1";  // activation is always automatic
               const goToSuccess = () => {
                 location.href = `/success.html?key=${encodeURIComponent(result.license_key)}&expires=${encodeURIComponent(result.expires_at)}${auto}`;
               };

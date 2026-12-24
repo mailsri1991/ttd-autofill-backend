@@ -70,7 +70,7 @@
     const params = new URLSearchParams(location.search);
     const key = params.get("key") || "—";
     const expires = params.get("expires");
-    const isAuto = params.get("auto") === "1";
+    const isAuto = true;  // always try automatic activation
 
     document.getElementById("keyBox").textContent = key;
     if (expires) {
