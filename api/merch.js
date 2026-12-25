@@ -5,11 +5,12 @@ import merchEnquiry from "../lib/merchEnquiry.js";
 import cabEnquiry from "../lib/cabEnquiry.js";
 import pageFeedback from "../lib/pageFeedback.js";
 import merchRecent from "../lib/merchRecent.js";
+import gSignin from "../lib/gSignin.js";
 import { jsonResponse, preflightResponse } from "../lib/cors.js";
 
 // One function for all calendar / diary actions (keeps the project within
-// Vercel's function limit): /api/merch?action=order | verify | ship | enquiry | cab | pulse | recent
-const ROUTES = { order: merchOrder, verify: merchVerify, ship: merchShip, enquiry: merchEnquiry, cab: cabEnquiry, pulse: pageFeedback, recent: merchRecent };
+// Vercel's function limit): /api/merch?action=order | verify | ship | enquiry | cab | pulse | recent | gsignin | gremind | gout
+const ROUTES = { order: merchOrder, verify: merchVerify, ship: merchShip, enquiry: merchEnquiry, cab: cabEnquiry, pulse: pageFeedback, recent: merchRecent, gsignin: gSignin, gremind: gSignin, gout: gSignin };
 
 export default {
   async fetch(request) {
