@@ -1,4 +1,7 @@
 {
+  "rewrites": [
+    { "source": "/api/report", "destination": "/api/feedback" }
+  ],
   "crons": [
     { "path": "/api/merch?action=gremind", "schedule": "30 4 * * *" }
   ]
