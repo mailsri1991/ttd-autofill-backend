@@ -18,9 +18,11 @@ export default {
       // Record which extension version this customer is on. Never blocks the response.
       const rawV = (url.searchParams.get("v") || "").trim();
       const version = /^[0-9.]{1,20}$/.test(rawV) ? rawV : "before 2.10.2";
+      // The Android app asks with from=app. Its version must not overwrite the extension's.
+      const fromApp = url.searchParams.get("from") === "app";
       try {
         await supabase.from("licenses")
-          .update({ last_version: version, last_seen_at: new Date().toISOString() })
+          .update(fromApp ? { last_seen_at: new Date().toISOString() } : { last_version: version, last_seen_at: new Date().toISOString() })
           .eq("id", data.id);
       } catch (e) {
         console.error("version log failed:", e);
@@ -34,7 +36,8 @@ export default {
         return jsonResponse({ valid: false, reason: data.status === "revoked" ? "revoked" : "expired", expires_at: data.expires_at });
       }
 
-      return jsonResponse({ valid: true, plan: data.plan, expires_at: data.expires_at, email: data.email });
+      // The app has no use for the email address, so it isn't sent there.
+      return jsonResponse({ valid: true, plan: data.plan, expires_at: data.expires_at, ...(fromApp ? {} : { email: data.email }) });
     } catch (err) {
       console.error("verify-license error:", err);
       return jsonResponse({ valid: false, reason: "server_error" }, { status: 500 });

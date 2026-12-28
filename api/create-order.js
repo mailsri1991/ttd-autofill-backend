@@ -2,6 +2,7 @@ import Razorpay from "razorpay";
 import { PLANS } from "../lib/plans.js";
 import { supabase } from "../lib/db.js";
 import { jsonResponse, preflightResponse } from "../lib/cors.js";
+import { appOrder } from "../lib/appPayment.js";
 
 function getRazorpay() {
   if (!process.env.RAZORPAY_KEY_ID || !process.env.RAZORPAY_KEY_SECRET || process.env.RAZORPAY_KEY_ID === "test_placeholder") {
@@ -19,7 +20,9 @@ export default {
     if (preflight) return preflight;
 
     try {
-      const { email, plan } = await request.json();
+      const body = await request.json();
+      if (body.source === "app") return await appOrder(body);
+      const { email, plan } = body;
       if (!email || !PLANS[plan]) {
         return jsonResponse({ error: "Valid email and plan are required." }, { status: 400 });
       }

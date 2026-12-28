@@ -1,6 +1,7 @@
 import crypto from "node:crypto";
 import { fulfillOrder } from "../lib/fulfillOrder.js";
 import { jsonResponse, preflightResponse } from "../lib/cors.js";
+import { appPayment } from "../lib/appPayment.js";
 
 export default {
   async fetch(request) {
@@ -8,7 +9,9 @@ export default {
     if (preflight) return preflight;
 
     try {
-      const { razorpay_order_id, razorpay_payment_id, razorpay_signature } = await request.json();
+      const body = await request.json();
+      if (body.source === "app") return await appPayment(body);
+      const { razorpay_order_id, razorpay_payment_id, razorpay_signature } = body;
       const expected = crypto
         .createHmac("sha256", process.env.RAZORPAY_KEY_SECRET)
         .update(`${razorpay_order_id}|${razorpay_payment_id}`)

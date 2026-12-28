@@ -2,6 +2,7 @@ import { supabase } from "../lib/db.js";
 import { sendLicenseEmail } from "../lib/email.js";
 import { PLANS } from "../lib/plans.js";
 import { jsonResponse, preflightResponse } from "../lib/cors.js";
+import { askCode, openWithCode } from "../lib/restore.js";
 
 // Limits on repeat key emails, so nobody can use up the day's emails by asking
 // again and again for the same buyer. Brevo's own sending log is the main check,
@@ -66,7 +67,10 @@ export default {
     if (preflight) return preflight;
 
     try {
-      const { email } = await request.json();
+      const body = await request.json();
+      if (body.step === "code") return await askCode(body);
+      if (body.step === "restore") return await openWithCode(body);
+      const { email } = body;
       if (!email) return jsonResponse({ error: "Email required." }, { status: 400 });
 
       const { data, error } = await supabase
