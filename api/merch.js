@@ -6,11 +6,21 @@ import cabEnquiry from "../lib/cabEnquiry.js";
 import pageFeedback from "../lib/pageFeedback.js";
 import merchRecent from "../lib/merchRecent.js";
 import gSignin from "../lib/gSignin.js";
+import testers, { daily } from "../lib/testers.js";
 import { jsonResponse, preflightResponse } from "../lib/cors.js";
 
 // One function for all calendar / diary actions (keeps the project within
-// Vercel's function limit): /api/merch?action=order | verify | ship | enquiry | cab | pulse | recent | gsignin | gremind | gout
-const ROUTES = { order: merchOrder, verify: merchVerify, ship: merchShip, enquiry: merchEnquiry, cab: cabEnquiry, pulse: pageFeedback, recent: merchRecent, gsignin: gSignin, gremind: gSignin, gout: gSignin };
+// Vercel's function limit): /api/merch?action=order | verify | ship | enquiry | cab | pulse | recent | gsignin | gremind | gout | testers
+// The daily check (vercel.json) also looks after the app's testers. If that part fails, the calendar reminders still go.
+const everyMorning = {
+  async fetch(request) {
+    if (process.env.CRON_SECRET && request.headers.get("authorization") === `Bearer ${process.env.CRON_SECRET}`) {
+      try { console.log("testers:", JSON.stringify(await daily())); } catch (err) { console.error("testers daily failed:", err.message); }
+    }
+    return gSignin.fetch(request);
+  }
+};
+const ROUTES = { order: merchOrder, verify: merchVerify, ship: merchShip, enquiry: merchEnquiry, cab: cabEnquiry, pulse: pageFeedback, recent: merchRecent, gsignin: gSignin, gremind: everyMorning, gout: gSignin, testers };
 
 export default {
   async fetch(request) {
